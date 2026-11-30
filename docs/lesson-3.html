@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lesson 3 | Train a linear model | Airfoil Self-Noise</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="index.html">Airfoil Self-Noise</a>
+<nav aria-label="Lessons"><ol><li><a href="index.html"><span>Lesson 0</span>How machine learning works</a></li><li><a href="lesson-1.html"><span>Lesson 1</span>Data and error basics</a></li><li><a href="lesson-2.html"><span>Lesson 2</span>Patterns in the training data</a></li><li><a href="lesson-3.html" aria-current="page"><span>Lesson 3</span>Gradient descent in PyTorch</a></li><li><a href="lesson-4.html"><span>Lesson 4</span>What ReLU changes</a></li><li><a href="lesson-5.html"><span>Lesson 5</span>Test metrics and error analysis</a></li></ol></nav>
+</aside>
+<main id="main">
+<header class="hero">
+<p class="kicker">Lesson 3 · Gradient descent in PyTorch</p>
+<h1>Train a linear model</h1>
+<div class="actions"><a class="button" href="../Airfoil_03_Linear_Regression.ipynb">Jupyter notebook</a></div>
+</header>
+<section><h2>What the linear model computes</h2>
+<p>Start with a simple baseline that predicts the average training noise for every row. A linear model improves on that idea by multiplying each input by a learned weight, adding the products and adding a bias. Each input changes the prediction at a fixed rate while other inputs stay fixed.</p>
+<p>Hertz, metres, and metres per second have different scales. Standardization turns each feature into a distance from its training mean in units of its training standard deviation. The training target is scaled too. Predictions are converted back to dB before reporting MAE.</p>
+</section><section><h2>Follow one gradient update</h2>
+<p>With standardized data, the frequency weight starts at <strong>0.341912</strong>. The hand calculation and PyTorch both give a gradient of <strong>1.499497</strong>. With learning rate 0.05, subtract 0.05 × 1.499497 from the initial weight. The new weight is about <strong>0.266937</strong>.</p>
+<p>One epoch in this notebook uses every training row for one update. All three runs start from the same weights. The learning rate controls the size of each step.</p>
+<figure><img src="assets/gradient-descent.png" alt="Training loss and validation MAE over 150 epochs at three learning rates."><figcaption>The left chart is the optimization objective on standardized data. The right chart is prediction error in dB on validation configurations. Compare the curves at the same epoch.</figcaption></figure><div class="table-wrap" tabindex="0"><table><caption>Final scores after 150 SGD updates</caption><thead><tr><th scope="col">Learning rate</th><th scope="col">Final training MSE</th><th scope="col">Final validation MAE (dB)</th></tr></thead><tbody><tr><th scope="row">0.001</th><td>1.1467</td><td>5.9100</td></tr><tr><th scope="row">0.020</th><td>0.5141</td><td>3.6285</td></tr><tr><th scope="row">0.100</th><td>0.5038</td><td>3.5515</td></tr></tbody></table></div><aside class="note">At this epoch budget, a learning rate of 0.10 gave 3.552 dB validation MAE. The training-mean baseline scored 5.815 dB.</aside></section>
+<nav class="pager" aria-label="Previous and next lesson"><a class="button" href="lesson-2.html">← Lesson 2</a><a class="button primary" href="lesson-4.html">Lesson 4 →</a></nav>
+<footer>Data by Thomas Brooks, D. Pope, and Michael Marcolini. <a href="https://doi.org/10.24432/C5VW2C">UCI Airfoil Self-Noise dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+</div>
+</body>
+</html>

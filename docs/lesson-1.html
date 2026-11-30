@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lesson 1 | Read the data | Airfoil Self-Noise</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="index.html">Airfoil Self-Noise</a>
+<nav aria-label="Lessons"><ol><li><a href="index.html"><span>Lesson 0</span>How machine learning works</a></li><li><a href="lesson-1.html" aria-current="page"><span>Lesson 1</span>Data and error basics</a></li><li><a href="lesson-2.html"><span>Lesson 2</span>Patterns in the training data</a></li><li><a href="lesson-3.html"><span>Lesson 3</span>Gradient descent in PyTorch</a></li><li><a href="lesson-4.html"><span>Lesson 4</span>What ReLU changes</a></li><li><a href="lesson-5.html"><span>Lesson 5</span>Test metrics and error analysis</a></li></ol></nav>
+</aside>
+<main id="main">
+<header class="hero">
+<p class="kicker">Lesson 1 · Data and error basics</p>
+<h1>Read the data</h1>
+<div class="actions"><a class="button" href="../Airfoil_Noise_Worked_Analysis.ipynb">Jupyter notebook</a></div>
+</header>
+<section><h2>Start with one measurement</h2>
+<p>The last observation records <strong>104.204 dB at 6,300 Hz</strong>. The frequency is one of five features. The measured sound pressure level is the target the model will learn to predict.</p>
+<dl><dt>Frequency (Hz)</dt><dd>How many times per second the air pressure oscillates.</dd>
+<dt>Angle of attack (degrees)</dt><dd>The angle between the airfoil chord and the incoming flow.</dd>
+<dt>Chord length (m)</dt><dd>The distance from the leading edge to the trailing edge.</dd>
+<dt>Free-stream velocity (m/s)</dt><dd>The speed of the incoming air.</dd>
+<dt>Suction-side displacement thickness (m)</dt><dd>A measure of how the boundary layer shifts the effective outer flow on one side of the airfoil.</dd></dl>
+</section><section><h2>Check the dataset before fitting</h2>
+<p>There are <strong>1,503 measurements</strong> across <strong>106 configurations</strong>, with zero missing values and zero exact duplicate rows. Airflow speeds range from 31.7 to 71.3 m/s, a span of 39.6 m/s.</p>
+<p>A configuration can have as many as 19 measurements. The curve below shows one such configuration. Angle, chord and speed stay fixed while frequency changes, so the points describe a single measured noise spectrum.</p>
+<figure><img src="assets/one-configuration.png" alt="Noise rises to a peak and then falls as frequency increases."><figcaption>Each marker is a measured frequency at 0 degrees, 0.3048 m chord and 39.6 m/s.</figcaption></figure></section><section><h2>Calculate error by hand</h2>
+<p>On three training rows, use the same training-mean prediction of about 125.153 dB. The signed error is observed minus predicted. Absolute error removes the sign so over- and underpredictions both count toward MAE. Squaring the signed error gives the contribution to MSE.</p>
+<div class="table-wrap" tabindex="0"><table><caption>Worked error calculation for three training readings</caption><thead><tr><th scope="col">Observed (dB)</th><th scope="col">Predicted (dB)</th><th scope="col">Absolute error (dB)</th><th scope="col">Squared error (dB^2)</th></tr></thead><tbody><tr><th scope="row">126.201</th><td>125.153</td><td>1.048</td><td>1.097</td></tr><tr><th scope="row">125.201</th><td>125.153</td><td>0.048</td><td>0.002</td></tr><tr><th scope="row">125.951</th><td>125.153</td><td>0.798</td><td>0.636</td></tr></tbody></table></div><figure><img src="assets/worked-error.png" alt="Three absolute errors and a dashed line at their mean of 0.63 dB."><figcaption>The dashed line is the mean height of the bars. In this worked example, MAE is 0.631 dB and MSE is 0.579 dB².</figcaption></figure><aside class="note">These three rows illustrate the arithmetic. Lesson 5 reports performance on held-out configurations.</aside></section>
+<nav class="pager" aria-label="Previous and next lesson"><a class="button" href="index.html">← Lesson 0</a><a class="button primary" href="lesson-2.html">Lesson 2 →</a></nav>
+<footer>Data by Thomas Brooks, D. Pope, and Michael Marcolini. <a href="https://doi.org/10.24432/C5VW2C">UCI Airfoil Self-Noise dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+</div>
+</body>
+</html>

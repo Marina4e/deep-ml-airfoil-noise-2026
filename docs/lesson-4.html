@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lesson 4 | Learn nonlinear patterns | Airfoil Self-Noise</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="index.html">Airfoil Self-Noise</a>
+<nav aria-label="Lessons"><ol><li><a href="index.html"><span>Lesson 0</span>How machine learning works</a></li><li><a href="lesson-1.html"><span>Lesson 1</span>Data and error basics</a></li><li><a href="lesson-2.html"><span>Lesson 2</span>Patterns in the training data</a></li><li><a href="lesson-3.html"><span>Lesson 3</span>Gradient descent in PyTorch</a></li><li><a href="lesson-4.html" aria-current="page"><span>Lesson 4</span>What ReLU changes</a></li><li><a href="lesson-5.html"><span>Lesson 5</span>Test metrics and error analysis</a></li></ol></nav>
+</aside>
+<main id="main">
+<header class="hero">
+<p class="kicker">Lesson 4 · What ReLU changes</p>
+<h1>Learn nonlinear patterns</h1>
+<div class="actions"><a class="button" href="../Airfoil_04_ReLU_Ablation.ipynb">Jupyter notebook</a></div>
+</header>
+<section><h2>Why add an activation?</h2>
+<p>A stack of affine layers can still be collapsed into a single affine function. ReLU applies <code>max(0, x)</code> between layers. As an input changes, some units switch on or off, letting the fitted response change slope.</p>
+<p>Both networks have the same layer widths (5 → 32 → 16 → 1), training data, initialization seed and candidate learning rates. This controlled comparison isolates the activation choice within this experiment.</p>
+</section><section><h2>Read the learning curves</h2>
+<p>Training MAE describes how well the network predicts data it has seen. Validation MAE describes how it predicts configurations held out during fitting. The dotted line marks the lowest validation MAE. If training error keeps falling while validation error rises, later updates may be fitting patterns that generalize poorly.</p>
+<figure><img src="assets/activation-learning-curves.png" alt="The ReLU network reaches its lowest validation error later than the identity network."><figcaption>For each model the chart shows the learning rate selected on validation data.</figcaption></figure><div class="table-wrap" tabindex="0"><table><caption>Validation checkpoint candidates</caption><thead><tr><th scope="col">Model</th><th scope="col">Learning rate</th><th scope="col">Best epoch</th><th scope="col">Validation MAE (dB)</th></tr></thead><tbody><tr><th scope="row">MLP without ReLU</th><td>0.003</td><td>20</td><td>3.425</td></tr><tr><th scope="row">MLP without ReLU</th><td>0.010</td><td>8</td><td>3.423</td></tr><tr><th scope="row">MLP with ReLU</th><td>0.003</td><td>318</td><td>1.942</td></tr><tr><th scope="row">MLP with ReLU</th><td>0.010</td><td>210</td><td>2.029</td></tr></tbody></table></div><figure><img src="assets/activation-spectra.png" alt="The ReLU prediction bends and shows a peak, while the identity prediction is monotonic."><figcaption>The frequency axis is logarithmic. An affine prediction in raw frequency can look curved on this axis. The observed points are measurements from one validation configuration.</figcaption></figure><aside class="note">The best validation MAE fell from 3.423 dB with identity activations to 1.942 dB with ReLU.</aside></section>
+<nav class="pager" aria-label="Previous and next lesson"><a class="button" href="lesson-3.html">← Lesson 3</a><a class="button primary" href="lesson-5.html">Lesson 5 →</a></nav>
+<footer>Data by Thomas Brooks, D. Pope, and Michael Marcolini. <a href="https://doi.org/10.24432/C5VW2C">UCI Airfoil Self-Noise dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+</div>
+</body>
+</html>

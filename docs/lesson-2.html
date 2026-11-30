@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lesson 2 | Explore frequency and airflow | Airfoil Self-Noise</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="index.html">Airfoil Self-Noise</a>
+<nav aria-label="Lessons"><ol><li><a href="index.html"><span>Lesson 0</span>How machine learning works</a></li><li><a href="lesson-1.html"><span>Lesson 1</span>Data and error basics</a></li><li><a href="lesson-2.html" aria-current="page"><span>Lesson 2</span>Patterns in the training data</a></li><li><a href="lesson-3.html"><span>Lesson 3</span>Gradient descent in PyTorch</a></li><li><a href="lesson-4.html"><span>Lesson 4</span>What ReLU changes</a></li><li><a href="lesson-5.html"><span>Lesson 5</span>Test metrics and error analysis</a></li></ol></nav>
+</aside>
+<main id="main">
+<header class="hero">
+<p class="kicker">Lesson 2 · Patterns in the training data</p>
+<h1>Explore frequency and airflow</h1>
+<div class="actions"><a class="button" href="../Airfoil_02_Frequency_and_Flow.ipynb">Jupyter notebook</a></div>
+</header>
+<section><h2>Explore the data the model can learn from</h2>
+<p>Use the training partition to study possible relationships. Keep validation and test rows available for model assessment. The scatter plot shows the spread across frequencies. The box plots compare the distributions at each airflow speed.</p>
+<div class="table-wrap" tabindex="0"><table><caption>The same split is used throughout the project</caption><thead><tr><th scope="col">Partition</th><th scope="col">Measurements</th><th scope="col">Configurations</th></tr></thead><tbody><tr><th scope="row">Training</th><td>894</td><td>63</td></tr><tr><th scope="row">Validation</th><td>288</td><td>21</td></tr><tr><th scope="row">Test</th><td>321</td><td>22</td></tr></tbody></table></div><figure><img src="assets/training-patterns.png" alt="Training noise by log-frequency and four box plots grouped by airflow speed."><figcaption>Equal horizontal distances on the logarithmic frequency axis represent equal frequency ratios. In each box plot, the line marks the median and the box spans the middle half of the readings.</figcaption></figure></section><section><h2>Compare spectra with two inputs fixed</h2>
+<p>The speed groups above can contain different airfoil sizes and angles. For a more direct comparison, hold the chord at 0.0254 m and angle at 9.5 degrees. The four speed curves reach their observed maxima between 1,250 and 3,150 Hz.</p>
+<figure><img src="assets/matched-spectra.png" alt="Four curves have different observed peak frequencies for the same chord and angle."><figcaption>Compare lines at frequencies they share. Each peak refers to a measured frequency within this one chord-and-angle combination.</figcaption></figure><div class="table-wrap" tabindex="0"><table><caption>Observed peak at each matched speed</caption><thead><tr><th scope="col">Speed (m/s)</th><th scope="col">Peak frequency (Hz)</th><th scope="col">Peak noise (dB)</th></tr></thead><tbody><tr><th scope="row">31.7</th><td>1250</td><td>131.446</td></tr><tr><th scope="row">39.6</th><td>2000</td><td>131.274</td></tr><tr><th scope="row">55.5</th><td>2500</td><td>134.152</td></tr><tr><th scope="row">71.3</th><td>3150</td><td>136.166</td></tr></tbody></table></div></section>
+<nav class="pager" aria-label="Previous and next lesson"><a class="button" href="lesson-1.html">← Lesson 1</a><a class="button primary" href="lesson-3.html">Lesson 3 →</a></nav>
+<footer>Data by Thomas Brooks, D. Pope, and Michael Marcolini. <a href="https://doi.org/10.24432/C5VW2C">UCI Airfoil Self-Noise dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+</div>
+</body>
+</html>

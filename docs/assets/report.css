@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  --background: #10141b;
+  --panel: #19212c;
+  --text: #edf2f8;
+  --muted: #b4c2d3;
+  --accent: #82e0d0;
+  --line: #344456;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); line-height: 1.65; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; top: -10rem; left: 1rem; background: var(--panel); padding: .5rem 1rem; }
+.skip:focus { top: 1rem; z-index: 1; }
+.layout { display: grid; grid-template-columns: 16rem minmax(0, 63rem); gap: clamp(1.2rem, 4vw, 4rem); max-width: 83rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem); }
+.sidebar { position: sticky; top: 2rem; align-self: start; }
+.brand { display: inline-block; margin-bottom: 1rem; font-size: 1.15rem; font-weight: 700; color: var(--text); text-decoration: none; }
+.sidebar ol { padding: 0; margin: 0; list-style: none; }
+.sidebar li + li { margin-top: .25rem; }
+.sidebar nav a { display: block; padding: .55rem .8rem; border-radius: .45rem; color: var(--muted); text-decoration: none; }
+.sidebar nav span { display: block; color: var(--accent); font-weight: 650; font-size: .8rem; }
+.sidebar nav a:hover, .sidebar nav a[aria-current] { background: var(--panel); color: var(--text); }
+.sidebar nav a[aria-current] { box-shadow: inset 3px 0 var(--accent); }
+main { min-width: 0; }
+.hero { border-bottom: 1px solid var(--line); padding: .9rem 0 1.6rem; margin-bottom: 1.5rem; }
+.kicker { margin: 0; color: var(--accent); font-weight: 650; }
+h1, h2, h3 { line-height: 1.18; }
+h1 { margin: .45rem 0 1.1rem; font-size: clamp(2.2rem, 5.1vw, 4.1rem); letter-spacing: -.045em; max-width: 21ch; }
+h2 { margin: 0 0 .85rem; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.02em; }
+h3 { margin-top: 1.5rem; }
+section { margin: 2.25rem 0; }
+p, dd, main ol { max-width: 72ch; }
+p { margin: .65rem 0 1rem; }
+main ol { padding-left: 1.4rem; }
+main li + li { margin-top: .65rem; }
+dt { margin-top: .85rem; font-weight: 680; }
+dd { margin: .2rem 0 .8rem; color: var(--muted); }
+code { background: var(--panel); padding: .08em .3em; border-radius: .2em; }
+.stats, .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.stats > div, .flow > div, .note { border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); padding: .85rem 1rem; }
+.stats strong { display: block; color: var(--accent); font-size: clamp(1.2rem, 3.1vw, 2.1rem); font-variant-numeric: tabular-nums; }
+.stats small { font-size: .55em; }
+.stats span, .flow, footer, figcaption { color: var(--muted); }
+.flow strong { color: var(--text); }
+.note { border-left: .23rem solid var(--accent); margin: 1rem 0; }
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 650; color: var(--muted); margin-bottom: .45rem; }
+th, td { border: 1px solid var(--line); padding: .55rem .75rem; text-align: left; }
+tbody th { font-weight: 550; }
+.best { background: #213934; color: #a5f0df; }
+figure { margin: 1.3rem 0; padding: .55rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); }
+figure img { display: block; width: auto; max-width: 100%; height: auto; margin: auto; background: #fff; border-radius: .3rem; }
+figcaption { padding: .55rem .35rem .1rem; font-size: .94rem; }
+.actions, .pager { display: flex; gap: .65rem; flex-wrap: wrap; }
+.pager { justify-content: space-between; border-top: 1px solid var(--line); padding: 1.25rem 0; }
+.button { display: inline-block; padding: .4rem .75rem; border-radius: .4rem; border: 1px solid var(--line); font-weight: 650; text-decoration: none; }
+.button:hover { text-decoration: underline; }
+.primary { background: var(--accent); border-color: var(--accent); color: #102321; }
+footer { font-size: .9rem; padding-bottom: 1rem; }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; }
+  .sidebar { position: static; }
+  .sidebar ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sidebar li + li { margin-top: 0; }
+  .sidebar nav a { font-size: .9rem; }
+  .flow { grid-template-columns: 1fr; }
+  .stats > div { padding: .5rem; }
+  .stats span { font-size: .78rem; }
+}

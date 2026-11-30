@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lesson 5 | Check the model on new conditions | Airfoil Self-Noise</title>
+<link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="index.html">Airfoil Self-Noise</a>
+<nav aria-label="Lessons"><ol><li><a href="index.html"><span>Lesson 0</span>How machine learning works</a></li><li><a href="lesson-1.html"><span>Lesson 1</span>Data and error basics</a></li><li><a href="lesson-2.html"><span>Lesson 2</span>Patterns in the training data</a></li><li><a href="lesson-3.html"><span>Lesson 3</span>Gradient descent in PyTorch</a></li><li><a href="lesson-4.html"><span>Lesson 4</span>What ReLU changes</a></li><li><a href="lesson-5.html" aria-current="page"><span>Lesson 5</span>Test metrics and error analysis</a></li></ol></nav>
+</aside>
+<main id="main">
+<header class="hero">
+<p class="kicker">Lesson 5 · Test metrics and error analysis</p>
+<h1>Check the model on new conditions</h1>
+<div class="actions"><a class="button" href="../Airfoil_05_Held_Out_Error.ipynb">Jupyter notebook</a></div>
+</header>
+<div class="stats">
+    <div><strong>1.968 <small>dB</small></strong><span>Test MAE</span></div>
+    <div><strong>2.606 <small>dB</small></strong><span>Test RMSE</span></div>
+    <div><strong>0.855</strong><span>Test R²</span></div>
+    </div><section><h2>Use test data after model selection</h2>
+<p>Once the learning rate and checkpoint have been chosen on validation data, compare the predictors on 321 readings from 22 test configurations. These configurations were absent from both training and validation. The first model in the table always predicts the training mean. The other models use all five input features.</p>
+<div class="table-wrap" tabindex="0"><table><caption>Model comparison in dB and R²</caption><thead><tr><th scope="col">Model</th><th scope="col">Validation MAE</th><th scope="col">Test MAE</th><th scope="col">Test RMSE</th><th scope="col">Test R²</th></tr></thead><tbody><tr><th scope="row">Training mean</th><td>5.815</td><td>5.599</td><td>6.871</td><td>-0.009</td></tr><tr><th scope="row">Linear layer</th><td>3.551</td><td>4.050</td><td>5.184</td><td>0.426</td></tr><tr><th scope="row">MLP without ReLU</th><td>3.423</td><td>3.938</td><td>5.117</td><td>0.440</td></tr><tr class="best"><th scope="row">MLP with ReLU</th><td>1.942</td><td>1.968</td><td>2.606</td><td>0.855</td></tr></tbody></table></div><dl>
+<dt>MAE · Mean absolute error</dt><dd>Take the magnitude of each prediction error, then average. A test MAE of 1.968 dB means the model missed by about 2 dB per reading on average.</dd>
+<dt>MSE and RMSE · Squared error and its square root</dt><dd>Squaring gives larger misses more influence. MSE has units of dB² when calculated on the original target. RMSE takes the square root of MSE to return to dB.</dd>
+<dt>R² · Coefficient of determination</dt><dd>Compare total squared error with a reference that predicts the mean of the test targets. A value of 0.855 means 85.5% less squared error than that reference. A negative value means higher squared error. The training-mean model in the table predicts the mean of the training targets, which is why its test R² can be slightly negative.</dd>
+</dl><figure><img src="assets/observed-vs-predicted.png" alt="Four scatter plots show the closest alignment with the diagonal for the ReLU model."><figcaption>Read each dot as one test measurement. Horizontal position is measured noise and vertical position is predicted noise. The dashed diagonal marks an exact prediction.</figcaption></figure></section><section><h2>Find the conditions with larger errors</h2>
+<p>One average hides the variation across conditions. For the ReLU model, frequencies below 1 kHz had the highest band MAE at <strong>2.68 dB</strong>. The second chart groups errors by airfoil and flow configuration to locate specific conditions with large average misses.</p>
+<figure><img src="assets/frequency-errors.png" alt="The below-1-kHz bar is tallest at 2.68 dB."><figcaption>Each label gives the number of test observations in its frequency band.</figcaption></figure><figure><img src="assets/configuration-errors.png" alt="A horizontal ranking of the six test configurations with highest MAE."><figcaption>The configuration labels give angle, chord, and speed. Counts show how many readings contribute to each mean.</figcaption></figure></section><section><h2>Estimate how much the advantage varies</h2>
+<p>The ReLU model improved test MAE by <strong>1.97 dB</strong> relative to the network with identity activations. In 2,000 paired bootstrap draws, both models were evaluated on the same resampled configurations, keeping all readings in each sampled configuration together. The middle 95% of the estimated differences ran from <strong>1.44 to 2.59 dB</strong>.</p>
+<figure><img src="assets/bootstrap-gap.png" alt="The histogram of paired MAE gains is centered near 1.97 dB, with a 95 percent interval from 1.44 to 2.59 dB."><figcaption>Positive values favor ReLU. This interval reflects sampling variation among the observed test configurations with the fitted models held fixed.</figcaption></figure><aside class="note">The dataset covers NACA 0012 wind tunnel measurements. Performance on other airfoil families and experimental settings remains unmeasured.</aside></section>
+<nav class="pager" aria-label="Previous and next lesson"><a class="button" href="lesson-4.html">← Lesson 4</a><a class="button" href="index.html">Back to lesson 0</a></nav>
+<footer>Data by Thomas Brooks, D. Pope, and Michael Marcolini. <a href="https://doi.org/10.24432/C5VW2C">UCI Airfoil Self-Noise dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+</div>
+</body>
+</html>
